@@ -1,0 +1,98 @@
+/* Бүрхүүл: зүүн цэс, голд нь хуудас, баруун талд самбар. Нарийн дэлгэцэд бүгд доошоо цуварна. */
+.app { display: grid; grid-template-columns: 200px minmax(0, 1fr) 290px; min-height: 100vh; }
+.app.wide { grid-template-columns: 200px minmax(0, 1fr); }
+.app:has(.ger-panel, .task-panel) { grid-template-columns: 200px minmax(0, 1fr) 440px; }
+.starting { display: grid; place-items: center; min-height: 100vh; padding: 24px; color: var(--muted); text-align: center; }
+
+/* ── Зүүн цэс ── */
+.sidebar, .rail { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: linear-gradient(rgba(23, 33, 27, .92), rgba(14, 20, 16, .94)); }
+.sidebar { display: flex; flex-direction: column; align-items: flex-start; padding: 20px 14px; border-right: 1px solid var(--line); }
+.brand { color: var(--gold); font: 600 24px/1.2 var(--display); letter-spacing: .05em; text-decoration: none; text-shadow: 0 0 18px rgba(201, 162, 39, .35); }
+.engine {
+  margin-top: 12px; padding: 3px 11px; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--muted); font-size: 12px; text-decoration: none;
+}
+.engine.real { border-color: var(--ok); color: var(--ok); }
+.nav { display: flex; flex-direction: column; gap: 2px; width: 100%; margin-top: 18px; }
+.nav a {
+  display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px;
+  color: var(--muted); text-decoration: none; white-space: nowrap;
+}
+.nav a:hover { background: var(--raised); color: var(--ink); }
+.nav a[aria-current] {
+  background: linear-gradient(90deg, rgba(201, 162, 39, .18), rgba(201, 162, 39, .03) 85%); box-shadow: inset 3px 0 0 var(--gold);
+  color: var(--gold); font-weight: 600;
+}
+.pal-open {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 40px;
+  margin-top: 14px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--muted);
+}
+.pal-open:hover { border-color: var(--gold); color: var(--ink); }
+.power, .foot { margin-top: 16px; color: var(--muted); font-size: 12px; }
+.power.low { color: var(--err-text); font-weight: 600; }
+
+/* ── Хуудас ── */
+.main { min-width: 0; padding: 22px 26px 40px; }
+.offline { margin-bottom: 12px; padding: 10px 14px; border: 1px solid var(--err); border-radius: 10px; background: #1A1210; color: var(--err-text); }
+
+/* Нүүр нэг дэлгэцэд багтана: зураг үлдсэн зайг бүхэлд нь авна. Намхан дэлгэцэд л гүйлгэнэ. */
+.page-home { display: flex; flex-direction: column; gap: 12px; height: 100vh; padding: 16px 20px; overflow-y: auto; }
+.page-home > * { flex: none; }
+.page-home .offline { margin: 0; }
+.page-home > .city-iso, .page-home > .ger-list, .page-home > .ger-view { flex: 1 1 0; min-height: 330px; }
+.home-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.home-head .page-sub { margin: 2px 0 0; }
+.home-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
+.home-head .view-switch { flex: none; }
+.demo-note {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0 2px 14px;
+  border: 1px solid rgba(201, 162, 39, .3); border-radius: 10px; background: var(--gold-wash); font-size: 13.5px;
+}
+.home-bottom { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; height: clamp(244px, 33vh, 340px); }
+
+/* ── Баруун самбар ── */
+.rail { padding: 16px; border-left: 1px solid var(--line); }
+.rail h3 { margin: 18px 0 6px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rail h2 { position: relative; padding-bottom: 6px; }
+.rail h2::after {
+  content: ''; position: absolute; left: 0; bottom: 0; width: 38px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--dept, var(--gold)), rgba(63, 193, 165, .8));
+}
+
+@media (max-width: 1440px) {
+  .app { grid-template-columns: 184px minmax(0, 1fr) 264px; }
+  .app.wide { grid-template-columns: 184px minmax(0, 1fr); }
+  .app:has(.ger-panel, .task-panel) { grid-template-columns: 184px minmax(0, 1fr) 404px; }
+}
+@media (max-width: 1340px) {
+  .app:has(.ger-panel, .task-panel) { grid-template-columns: 168px minmax(0, 1fr) 360px; }
+}
+@media (max-height: 820px) and (min-width: 1241px) {
+  .home-head .page-sub { display: none; }
+}
+/* Утас, таблет */
+@media (max-width: 1240px) {
+  .app, .app.wide, .app:has(.ger-panel, .task-panel) { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .sidebar, .rail { position: static; height: auto; border: 0; border-bottom: 1px solid var(--line); }
+  .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px 8px; }
+  .engine, .power { margin: 0; }
+  .pal-open { width: auto; margin: 0 0 0 auto; }
+  kbd, .foot { display: none; }
+  .nav { order: 9; flex-direction: row; margin: 0; overflow-x: auto; }
+  .nav a { flex: none; min-height: 44px; }
+  .nav a[aria-current] { box-shadow: inset 0 -3px 0 var(--gold); }
+  .main { padding: 16px 14px 28px; }
+  .page-home { height: auto; overflow: visible; }
+  .page-home > .city-iso, .page-home > .ger-list, .page-home > .ger-view { flex: none; }
+  .home-head { flex-wrap: wrap; }
+  .home-bottom { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .rail { border-top: 1px solid var(--line); }
+  /* Самбар дэлгэцийг бүтэн эзэлнэ: нээгдэхэд нь тийш гүйлгэх зай үргэлж байна */
+  .app:has(.ger-panel, .task-panel) .rail { min-height: 100vh; }
+}
+@media (max-width: 640px) {
+  .demo-note { padding-block: 8px; }
+  .home-head .view-switch { display: flex; width: 100%; }
+  .home-head .view-switch button { flex: 1; min-height: 40px; padding: 0 6px; }
+}

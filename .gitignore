@@ -1,0 +1,23 @@
+# Суулгац, гаралт
+node_modules/
+dist/
+test-results/
+playwright-report/
+
+# Хотын өөрийн өгөгдөл — даалгаврын түүх, жишээ ажлын орчны хуулбар, лог
+data/
+logs/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Таны хувийн тохиргоо — хэзээ ч нийтлэхгүй
+config/*.local.json
+config.local/
+.env
+.env.*
+
+.DS_Store
+Thumbs.db
+desktop.ini

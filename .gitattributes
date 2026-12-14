@@ -1,0 +1,5 @@
+# Бүх систем дээр мөрийн төгсгөл ижил: Windows дээр татсан ч тест, хэш зөрөхгүй
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.webp binary
+*.png binary

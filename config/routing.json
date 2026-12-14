@@ -1,0 +1,5 @@
+{
+  "note": "Даалгавар эхлээд энд заасан хэллэгтэй, дараа нь агентуудын routingKeywords-той таарна. Тусгай дүрэм хэрэггүй бол rules хоосон байж болно. Жишээ мөр: { \"match\": [\"миний сайт\"], \"department\": \"engineering\", \"agent\": \"full-stack-engineer\" }",
+  "defaultDepartment": "knowledge",
+  "rules": []
+}

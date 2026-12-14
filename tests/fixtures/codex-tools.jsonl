@@ -1,0 +1,8 @@
+{"type":"item.completed","item":{"id":"item_0","type":"reasoning","text":"Файлуудыг шалгана."}}
+{"type":"item.started","item":{"id":"item_1","type":"command_execution","command":"rg --files apps","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_1","type":"command_execution","command":"rg --files apps","aggregated_output":"apps/example.ts\n","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_2","type":"file_change","changes":[{"path":"apps/example.ts","kind":"update"}],"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_3","type":"agent_message","text":"Өөрчлөлт бэлэн."}}
+{"type":"item.completed","item":{"id":"item_4","type":"error","message":"Файлд хандах эрх алга"}}
+{"type":"turn.failed","error":{"message":"Ажил тасарлаа"}}
+{"type":"error","message":"Холболт тасарлаа"}

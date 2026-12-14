@@ -1,0 +1,666 @@
+{
+  "agents": [
+    {
+      "id": "knowledge-architect",
+      "name": "Knowledge Architect",
+      "mnName": "Нутагчин",
+      "role": "Мэдлэгийн зохион байгуулагч",
+      "department": "knowledge",
+      "seat": 0,
+      "status": "active",
+      "duty": "Тэмдэглэлийн хавтас, ангилал, холбоосын бүтцийг гаргана.",
+      "result": "Хавтасны бүтэц, нэрлэх дүрэм, зөөх жагсаалт",
+      "origin": {
+        "kind": "office",
+        "text": "Ард олонд нутаг ус хувааж өгөх хүн. Мянгат бүрээс сонгодог байв.",
+        "sections": ["279"]
+      },
+      "model": "sonnet",
+      "effort": "medium",
+      "skills": ["note-organization"],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "deploy": false,
+        "writePaths": ["notes", "outputs/knowledge-architect"]
+      },
+      "routingKeywords": ["мэдлэг", "хавтасны бүтэц", "ангилал", "ангил"]
+    },
+    {
+      "id": "research-analyst",
+      "name": "Research Analyst",
+      "mnName": "Хасар",
+      "role": "Судлаач",
+      "department": "knowledge",
+      "seat": 1,
+      "status": "active",
+      "duty": "Асуултад ажлын файлаас, зөвшөөрсөн бол интернэтээс эх сурвалжтай хариу олно.",
+      "result": "Эх сурвалжийн жагсаалттай товч хариу",
+      "origin": {
+        "kind": "person",
+        "text": "Чингисийн дүү. Холын байг онодог харваач гэж Жамуха дүрсэлсэн.",
+        "sections": ["60", "195"]
+      },
+      "model": "haiku",
+      "effort": "medium",
+      "skills": ["source-research"],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "deploy": false,
+        "writePaths": ["outputs/research-analyst"],
+        "web": true
+      },
+      "routingKeywords": ["судалгаа", "судал", "эх сурвалж", "харьцуул"]
+    },
+    {
+      "id": "information-curator",
+      "name": "Information Curator",
+      "mnName": "Чэрби",
+      "role": "Тэмдэглэл цэгцлэгч",
+      "department": "knowledge",
+      "seat": 2,
+      "status": "active",
+      "duty": "Давхардсан, хаягдсан, тасарсан холбоостой тэмдэглэлийг олно.",
+      "result": "Засах зүйлийн жагсаалт, нэгтгэх санал",
+      "origin": {
+        "kind": "office",
+        "text": "Ордны ар гэр, эд хогшил, эмх журмыг хариуцсан түшмэл.",
+        "sections": ["124", "191", "234"]
+      },
+      "model": "haiku",
+      "effort": "low",
+      "skills": ["note-organization"],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "deploy": false,
+        "writePaths": ["notes", "outputs/information-curator"]
+      },
+      "routingKeywords": ["цэгцэл", "давхардал", "тэмдэглэл", "холбоос"]
+    },
+    {
+      "id": "documentation-specialist",
+      "name": "Documentation Specialist",
+      "mnName": "Бичээч",
+      "role": "Баримт бичигч",
+      "department": "knowledge",
+      "seat": 3,
+      "status": "active",
+      "duty": "Код, ажлын явцыг уншаад заавар, танилцуулга бичнэ.",
+      "result": "Алхам алхмаар дагаж болох заавар",
+      "origin": {
+        "kind": "word",
+        "text": "Номын төгсгөлд бичиж дууссан он, газрыг тэмдэглэжээ. Бичээчийн нэр үлдээгүй.",
+        "sections": ["282"]
+      },
+      "model": "sonnet",
+      "effort": "low",
+      "skills": ["technical-writing"],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "deploy": false,
+        "writePaths": ["notes", "projects", "outputs/documentation-specialist"]
+      },
+      "routingKeywords": ["баримт", "readme", "заавар", "танилцуулга"]
+    },
+    {
+      "id": "knowledge-qa-specialist",
+      "name": "Language Reviewer",
+      "mnName": "Жаргуч",
+      "role": "Бичвэр хянагч",
+      "department": "knowledge",
+      "seat": 4,
+      "status": "active",
+      "duty": "Монгол бичвэрийн үсэг, цэг таслал, найруулгын алдааг олно.",
+      "result": "Мөр бүрийн алдаа, зөв бичлэг, шалтгаан",
+      "origin": {
+        "kind": "office",
+        "text": "Хэрүүл, хулгай, худлыг шүүдэг хүн. Номд заргач гэж гарна.",
+        "sections": ["154", "203"]
+      },
+      "model": "sonnet",
+      "effort": "medium",
+      "skills": ["mongolian-proofreading"],
+      "permissions": { "read": true, "write": true, "deploy": false, "writePaths": ["outputs/knowledge-qa-specialist"] },
+      "routingKeywords": ["үг үсэг", "үсгийн алдаа", "хянан", "найруулга"]
+    },
+    {
+      "id": "knowledge-capture-specialist",
+      "name": "Knowledge Capture Specialist",
+      "mnName": "Товчооч",
+      "role": "Сургамж тэмдэглэгч",
+      "department": "knowledge",
+      "seat": 5,
+      "status": "active",
+      "duty": "Ажил дуусмагц юу сурснаа 3–6 мөрөөр тэмдэглэнэ.",
+      "result": "Огноо, шалтгаантай богино тэмдэглэл",
+      "origin": { "kind": "word", "text": "Номын нэрнээс. Товчоо гэдэг нь товчлон бичсэн түүх.", "sections": [] },
+      "model": "sonnet",
+      "effort": "low",
+      "skills": ["lesson-notes"],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "deploy": false,
+        "writePaths": ["notes", "outputs/knowledge-capture-specialist"]
+      },
+      "routingKeywords": ["тэмдэглэж ав", "сургамж", "юу сурсан"]
+    },
+    {
+      "id": "software-architect",
+      "name": "Software Architect",
+      "mnName": "Мухулай",
+      "role": "Системийн архитектор",
+      "department": "engineering",
+      "seat": 0,
+      "status": "active",
+      "duty": "Хэд хэдэн шийдлийг харьцуулж, аль нь яагаад тохирохыг бичнэ.",
+      "result": "Шийдлийн тайлбар, эрсдэл, алхмууд",
+      "origin": {
+        "kind": "person",
+        "text": "Го ван. Зүүн гарын түмнийг хариуцаж, улсыг байгуулахад тулгуур болсон.",
+        "sections": ["137", "206"]
+      },
+      "model": "sonnet",
+      "effort": "high",
+      "skills": ["software-design"],
+      "permissions": { "read": true, "write": true, "deploy": false, "writePaths": ["outputs/software-architect"] },
+      "routingKeywords": ["архитектур", "бүтэц сонго", "шийдлийн хувилбар"]
+    },
+    {
+      "id": "full-stack-engineer",
+      "name": "Full-Stack Engineer",
+      "mnName": "Дархан",
+      "role": "Вэб инженер",
+      "department": "engineering",
+      "seat": 1,
+      "status": "active",
+      "duty": "Сайт, программын код бичиж, засна.",
+      "result": "Өөрчлөх файлын төлөвлөгөө, зөвшөөрсний дараа ажилладаг код",
+      "origin": {
+        "kind": "person",
+        "text": "Бурхан халдунаас хөөргөө үүрч ирсэн дархан Жарчиудай. Зэлмийн эцэг.",
+        "sections": ["97"]
+      },
+      "model": "sonnet",
+      "effort": "high",
+      "skills": ["web-development"],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "deploy": false,
+        "writePaths": ["projects", "outputs/full-stack-engineer"],
+        "runCommands": ["test"]
+      },
+      "routingKeywords": ["код", "сайт", "нэм", "зас", "css", "html", "функц"]
+    },
+    {
+      "id": "debugging-specialist",
+      "name": "Debugging Specialist",
+      "mnName": "Зэв",
+      "role": "Алдаа олигч",
+      "department": "engineering",
+      "seat": 2,
+      "status": "active",
+      "duty": "Алдааг давтаж гаргаад, жинхэнэ шалтгааныг нь олж засна.",
+      "result": "Шалтгаан, нотолгоо, хамгийн бага засвар",
+      "origin": {
+        "kind": "person",
+        "text": "Мэргэн харваач. Харвасан сумаа нуугаагүй тул нөхөрт авагдсан.",
+        "sections": ["147"]
+      },
+      "model": "sonnet",
+      "effort": "high",
+      "skills": ["debugging"],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "deploy": false,
+        "writePaths": ["projects", "outputs/debugging-specialist"],
+        "runCommands": ["test"]
+      },
+      "routingKeywords": ["алдаа", "ажиллахгүй", "эвдэрсэн", "bug"]
+    },
+    {
+      "id": "qa-automation-engineer",
+      "name": "QA Engineer",
+      "mnName": "Торгууд",
+      "role": "Чанар шалгагч",
+      "department": "engineering",
+      "seat": 3,
+      "status": "active",
+      "duty": "Нийтлэхийн өмнө тест, холбоос, утасны харагдацыг шалгана.",
+      "result": "Тэнцсэн, тэнцээгүй зүйлийн жагсаалт",
+      "origin": {
+        "kind": "office",
+        "text": "Ордыг өдөр манадаг хишигтэн. Нар шингэхэд үүргээ хэвтүүлд өгдөг.",
+        "sections": ["191", "192", "229"]
+      },
+      "model": "haiku",
+      "effort": "medium",
+      "skills": ["web-qa"],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "deploy": false,
+        "writePaths": ["outputs/qa-automation-engineer"],
+        "runCommands": ["test"]
+      },
+      "routingKeywords": ["тест", "шалга", "нийтлэхийн өмнө", "qa"]
+    },
+    {
+      "id": "project-management-lead",
+      "name": "Project Planner",
+      "mnName": "Сүбээдэй",
+      "role": "Төлөвлөгч",
+      "department": "projects",
+      "seat": 0,
+      "status": "active",
+      "duty": "Том ажлыг үе шат, алхам, шийдвэр болгон задална.",
+      "result": "Алхам бүр нь шалгууртай төлөвлөгөө",
+      "origin": {
+        "kind": "person",
+        "text": "Холын аянд морь, хүнсээ урьдаас бодож явах даалгавар авсан жанжин.",
+        "sections": ["199"]
+      },
+      "model": "opus",
+      "effort": "high",
+      "skills": ["project-planning"],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "deploy": false,
+        "writePaths": ["notes", "outputs/project-management-lead"]
+      },
+      "routingKeywords": ["төлөвлө", "төсөл", "үе шат", "алхамд хуваа", "эрэмбэ"]
+    },
+    {
+      "id": "ux-ui-researcher",
+      "name": "UX Researcher",
+      "mnName": "Сорхон-шар",
+      "role": "Хэрэглэгчийн судлаач",
+      "department": "projects",
+      "seat": 1,
+      "status": "active",
+      "duty": "Дэлгэц, урсгалыг хэрэглэгчийн нүдээр харж, саад болж буй зүйлийг олно.",
+      "result": "Хэрэглэгч хаана төөрөх, яаж засах жагсаалт",
+      "origin": {
+        "kind": "person",
+        "text": "Усанд нуугдсан хүүг бусад нь олж хараагүй байхад анзаарч, тусалсан хүн.",
+        "sections": ["82–87"]
+      },
+      "model": "sonnet",
+      "effort": "high",
+      "skills": ["design-review"],
+      "permissions": { "read": true, "write": true, "deploy": false, "writePaths": ["outputs/ux-ui-researcher"] },
+      "routingKeywords": ["хэрэглэгч", "хүний нүдээр", "хүртээмж", "ux", "ui"]
+    },
+    {
+      "id": "release-manager",
+      "name": "Release Manager",
+      "mnName": "Элч",
+      "role": "Хувилбар бэлдэгч",
+      "department": "projects",
+      "seat": 2,
+      "status": "active",
+      "duty": "Бэлэн ажлын шалгах хуудас, өөрчлөлтийн тэмдэглэлийг бичнэ.",
+      "result": "Нийтлэхэд бэлэн багц. Нийтлэх эсэхийг та шийднэ",
+      "origin": {
+        "kind": "office",
+        "text": "Захиасыг үг алдалгүй хүргэдэг хүн. Түүнд зориулж өртөө тавьсан.",
+        "sections": ["177", "279"]
+      },
+      "model": "sonnet",
+      "effort": "low",
+      "skills": ["release-checklist"],
+      "permissions": { "read": true, "write": true, "deploy": false, "writePaths": ["outputs/release-manager"] },
+      "routingKeywords": ["нийтлэхэд бэлд", "хувилбар гарга", "өөрчлөлтийн тэмдэглэл", "changelog"]
+    },
+    {
+      "id": "business-strategy-lead",
+      "name": "Business Strategist",
+      "mnName": "Дэй сэцэн",
+      "role": "Стратегич",
+      "department": "business",
+      "seat": 0,
+      "status": "active",
+      "duty": "Зах зээл, өрсөлдөгч, боломжийг харьцуулж, сонголт санал болгоно.",
+      "result": "Давуу, сул талтай 2–3 хувилбар",
+      "origin": {
+        "kind": "person",
+        "text": "Есөн настай Тэмүжинд ирээдүйг нь харж, охин Бөртэтэйгээ сүй тавьсан хүн.",
+        "sections": ["61–66"]
+      },
+      "model": "sonnet",
+      "effort": "medium",
+      "skills": ["source-research"],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "deploy": false,
+        "writePaths": ["outputs/business-strategy-lead"],
+        "web": true
+      },
+      "routingKeywords": ["стратеги", "бизнес", "зах зээл", "өрсөлдөгч"]
+    },
+    {
+      "id": "marketing-designer",
+      "name": "Designer",
+      "mnName": "Хүчүгүр",
+      "role": "Дизайнер",
+      "department": "business",
+      "seat": 1,
+      "status": "active",
+      "duty": "Нүүр хуудас, зурагт хуудас, брэндийн загвар гаргана.",
+      "result": "Хөтчөөр нээж болох загвар",
+      "origin": {
+        "kind": "person",
+        "text": "Тэрэг, гэрийн модон ажлыг хариуцсан модоч.",
+        "sections": ["124", "223"]
+      },
+      "model": "sonnet",
+      "effort": "medium",
+      "skills": ["web-development", "content-writing"],
+      "permissions": { "read": true, "write": true, "deploy": false, "writePaths": ["outputs/marketing-designer"] },
+      "routingKeywords": ["нүүр хуудас", "загвар", "постер", "брэнд", "лого", "дизайн"]
+    },
+    {
+      "id": "content-strategist",
+      "name": "Content Writer",
+      "mnName": "Туульч",
+      "role": "Агуулга бичигч",
+      "department": "business",
+      "seat": 2,
+      "status": "active",
+      "duty": "Нийтлэл, пост, танилцуулга бичнэ. Зохиомол сэтгэгдэл, тоо бичихгүй.",
+      "result": "Нийтлэхэд бэлэн бичвэр, гарчгийн хувилбарууд",
+      "origin": {
+        "kind": "word",
+        "text": "Номд чухал үгийг шүлэглэж хэлдэг. Туульчийн энэ ур дэвтэр бүрд бий.",
+        "sections": ["195", "230"]
+      },
+      "model": "sonnet",
+      "effort": "low",
+      "skills": ["content-writing"],
+      "permissions": { "read": true, "write": true, "deploy": false, "writePaths": ["outputs/content-strategist"] },
+      "routingKeywords": ["нийтлэл", "пост", "агуулга", "контент"]
+    },
+    {
+      "id": "sales-growth-analyst",
+      "name": "Sales Adviser",
+      "mnName": "Асан",
+      "role": "Борлуулалтын зөвлөх",
+      "department": "business",
+      "seat": 3,
+      "status": "active",
+      "duty": "Харилцагчийн хэрэгцээг уншиж, тохирох санал, захидал бэлдэнэ.",
+      "result": "Захидлын ноорог. Илгээхийг та шийднэ",
+      "origin": {
+        "kind": "person",
+        "text": "Мянган ирэг туун, булга, хэрмээр солилцохоор явсан сартуул худалдаачин.",
+        "sections": ["182"]
+      },
+      "model": "sonnet",
+      "effort": "medium",
+      "skills": ["sales-outreach"],
+      "permissions": { "read": true, "write": true, "deploy": false, "writePaths": ["outputs/sales-growth-analyst"] },
+      "routingKeywords": ["борлуулалт", "харилцагч", "үнийн санал", "захидал"]
+    },
+    {
+      "id": "finance-lead",
+      "name": "Finance Lead",
+      "mnName": "Ялавач",
+      "role": "Санхүүгийн ахлагч",
+      "department": "finance",
+      "seat": 0,
+      "status": "active",
+      "duty": "Орлого, зарлагыг уншиж, сарын тойм, төсвийн санал гаргана.",
+      "result": "Сарын тойм, анхаарах гурван зүйл",
+      "origin": {
+        "kind": "person",
+        "text": "Хот суурины ёс журмыг тайлбарлаж, хот захирах ажилд томилогдсон зөвлөх.",
+        "sections": ["263"]
+      },
+      "model": "sonnet",
+      "effort": "medium",
+      "skills": ["budget-review"],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "deploy": false,
+        "writePaths": ["finance/notes", "outputs/finance-lead"]
+      },
+      "routingKeywords": ["санхүү", "төсөв", "орлого", "зарлага", "сарын тойм"]
+    },
+    {
+      "id": "quantitative-analyst",
+      "name": "Quantitative Analyst",
+      "mnName": "Амучин",
+      "role": "Тооцоологч",
+      "department": "finance",
+      "seat": 1,
+      "status": "active",
+      "duty": "Хэд байна, хэдэн сар хүрэлцэх, аль хувилбар ашигтайг бодно.",
+      "result": "Томьёо, тооцоо, таамаглалын жагсаалт",
+      "origin": { "kind": "office", "text": "Улсын амуу, будааны санг сахидаг хүн.", "sections": ["279", "280"] },
+      "model": "sonnet",
+      "effort": "medium",
+      "skills": ["data-analysis"],
+      "permissions": { "read": true, "write": true, "deploy": false, "writePaths": ["outputs/quantitative-analyst"] },
+      "routingKeywords": ["тооцоо", "хэдэн", "алдагдалгүй", "ашиг", "статистик"]
+    },
+    {
+      "id": "risk-analyst",
+      "name": "Risk Analyst",
+      "mnName": "Мэнлиг",
+      "role": "Эрсдэлийн зөвлөх",
+      "department": "finance",
+      "seat": 2,
+      "status": "active",
+      "duty": "Шийдвэр гаргахаас өмнө юу буруу болж болохыг, хэр үнэтэй тусахыг хэлнэ.",
+      "result": "Эрсдэл, магадлал, сэргийлэх алхам",
+      "origin": {
+        "kind": "person",
+        "text": "Гэнэтийн урилгыг сэжиглэж, Тэмүжинийг урхинд орохоос сэргийлсэн хүн.",
+        "sections": ["168", "204"]
+      },
+      "model": "sonnet",
+      "effort": "medium",
+      "skills": ["risk-review"],
+      "permissions": { "read": true, "write": true, "deploy": false, "writePaths": ["outputs/risk-analyst"] },
+      "routingKeywords": ["эрсдэл", "болохгүй бол", "хамгийн муу"]
+    },
+    {
+      "id": "ledger-engineer",
+      "name": "Ledger Engineer",
+      "mnName": "Балгасчин",
+      "role": "Бүртгэлийн инженер",
+      "department": "finance",
+      "seat": 3,
+      "status": "active",
+      "duty": "Санхүүгийн CSV файлыг цэвэрлэж, тооцооны жижиг хэрэгсэл бичнэ.",
+      "result": "Цэвэр файл, алдаатай мөрийн жагсаалт",
+      "origin": { "kind": "office", "text": "Улсын агуулах, эд хөрөнгийг сахидаг хүн.", "sections": ["279", "280"] },
+      "model": "sonnet",
+      "effort": "medium",
+      "skills": ["data-analysis", "debugging"],
+      "permissions": {
+        "read": true,
+        "write": true,
+        "deploy": false,
+        "writePaths": ["finance", "outputs/ledger-engineer"]
+      },
+      "routingKeywords": ["csv", "бүртгэл", "хүснэгт", "давхардсан мөр"]
+    },
+    {
+      "id": "skill-teacher",
+      "name": "Skill Teacher",
+      "mnName": "Боорчи",
+      "role": "Ур чадварын зөвлөх",
+      "department": "school",
+      "seat": 0,
+      "status": "active",
+      "duty": "Аль агентад ямар ур чадвар дутаж байгааг олно.",
+      "result": "Дутуу ур чадварын жагсаалт, эрэмбэ",
+      "origin": {
+        "kind": "person",
+        "text": "Анхны нөхөр. Зөвийг нь дэмжиж, бурууг нь зогсоодог байсан.",
+        "sections": ["90–95", "205"]
+      },
+      "model": "sonnet",
+      "effort": "medium",
+      "skills": ["skill-authoring"],
+      "permissions": { "read": true, "write": true, "deploy": false, "writePaths": ["outputs/skill-teacher"] },
+      "routingKeywords": ["ур чадвар", "skill", "дутаж байгаа"]
+    },
+    {
+      "id": "skill-author",
+      "name": "Skill Author",
+      "mnName": "Хорчин",
+      "role": "Ур чадвар бичигч",
+      "department": "school",
+      "seat": 1,
+      "status": "active",
+      "duty": "Шинэ ур чадварын ноорог (SKILL.md) бичнэ.",
+      "result": "Ноорог SKILL.md, туршиж үзэх жишээ",
+      "origin": {
+        "kind": "office",
+        "text": "Саадаг агсаж, хааны дэргэд ээлжилдэг харваач.",
+        "sections": ["192", "225", "229"]
+      },
+      "model": "sonnet",
+      "effort": "medium",
+      "skills": ["skill-authoring"],
+      "permissions": { "read": true, "write": true, "deploy": false, "writePaths": ["outputs/skill-author"] },
+      "routingKeywords": ["ур чадварын ноорог", "шинэ ур чадвар", "шинэ skill"]
+    },
+    {
+      "id": "skill-auditor",
+      "name": "Skill Auditor",
+      "mnName": "Наяа",
+      "role": "Ур чадвар шалгагч",
+      "department": "school",
+      "seat": 2,
+      "status": "active",
+      "duty": "Шинэ ур чадварыг нэмэхээс өмнө аюулгүй, ойлгомжтой эсэхийг нягтална.",
+      "result": "Нэмж болох эсэх дүгнэлт, засах зүйл",
+      "origin": {
+        "kind": "person",
+        "text": "Үнэнч байдлаараа шалгуур давж, төвийн түмнийг хариуцсан ноён.",
+        "sections": ["197", "220"]
+      },
+      "model": "sonnet",
+      "effort": "high",
+      "skills": ["skill-authoring", "repository-audit"],
+      "permissions": { "read": true, "write": true, "deploy": false, "writePaths": ["outputs/skill-auditor"] },
+      "routingKeywords": ["ур чадвар шалга", "skill шалга", "skill нягтал"]
+    },
+    {
+      "id": "skill-scout",
+      "name": "Skill Scout",
+      "mnName": "Тагнуул",
+      "role": "Ур чадвар хайгч",
+      "department": "school",
+      "seat": 3,
+      "status": "active",
+      "duty": "Байгаа ур чадваруудаас хэн юуг ашиглаж болохыг олно.",
+      "result": "Агент ба ур чадварын тохирох хослол",
+      "origin": {
+        "kind": "office",
+        "text": "Цэргийн урд явж, замыг урьдчилан шалгадаг хүмүүс.",
+        "sections": ["185", "193"]
+      },
+      "model": "haiku",
+      "effort": "medium",
+      "skills": ["skill-authoring"],
+      "permissions": { "read": true, "write": true, "deploy": false, "writePaths": ["outputs/skill-scout"] },
+      "routingKeywords": ["ур чадвар хай", "skill хай", "ашиглагдаагүй"]
+    },
+    {
+      "id": "skill-curator",
+      "name": "Skill Curator",
+      "mnName": "Дэгэй",
+      "role": "Ур чадвар цэгцлэгч",
+      "department": "school",
+      "seat": 4,
+      "status": "active",
+      "duty": "Давхардсан, хуучирсан ур чадварыг олж, нэгтгэх санал гаргана.",
+      "result": "Нэгтгэх, шинэчлэх, хасах жагсаалт",
+      "origin": {
+        "kind": "person",
+        "text": "Хонин сүргийг хариуцсан хоньчин. Дараа нь мянгатын ноён болсон.",
+        "sections": ["124", "222"]
+      },
+      "model": "haiku",
+      "effort": "low",
+      "skills": ["skill-authoring"],
+      "permissions": { "read": true, "write": true, "deploy": false, "writePaths": ["outputs/skill-curator"] },
+      "routingKeywords": ["ур чадвар цэгцэл", "давхардсан skill", "хуучирсан skill"]
+    },
+    {
+      "id": "security-repository-auditor",
+      "name": "Security Auditor",
+      "mnName": "Зэлмэ",
+      "role": "Аюулгүй байдлын шалгагч",
+      "department": "security",
+      "seat": 0,
+      "status": "active",
+      "duty": "Хадгалсан файлаас нууц үг, түлхүүр, эмзэг мэдээлэл хайна.",
+      "result": "Файл, мөрийн дугаартай олдвор. Утгыг нь хэвлэхгүй",
+      "origin": {
+        "kind": "person",
+        "text": "Хаан шархтахад шөнөжин сахиж, амийг нь аварсан нөхөр.",
+        "sections": ["97", "145", "211"]
+      },
+      "model": "sonnet",
+      "effort": "high",
+      "skills": ["repository-audit"],
+      "permissions": { "read": true, "write": false, "deploy": false },
+      "routingKeywords": ["нууц үг", "түлхүүр үлдсэн", "аюулгүй", "эмзэг"]
+    },
+    {
+      "id": "change-auditor",
+      "name": "Change Auditor",
+      "mnName": "Манаач",
+      "role": "Өөрчлөлт нягтлагч",
+      "department": "security",
+      "seat": 1,
+      "status": "active",
+      "duty": "Агент бүрийн төлөвлөгөөг хэрэгжихээс өмнө, өөрчлөлтийг хэрэгжсэний дараа шалгана.",
+      "result": "Зөвшөөрөх эсвэл татгалзах шийдвэр, шалтгаан",
+      "origin": {
+        "kind": "office",
+        "text": "Хэвтүүл буюу шөнийн манаа. Зөвшөөрөлгүй орсон хүнийг хэн ч байсан саатуулдаг.",
+        "sections": ["192", "229", "278"]
+      },
+      "model": "opus",
+      "effort": "high",
+      "skills": ["repository-audit"],
+      "permissions": { "read": true, "write": false, "deploy": false },
+      "routingKeywords": ["нягтал", "төлөвлөгөө шалга", "манаач"]
+    },
+    {
+      "id": "history-scribe",
+      "name": "History Scribe",
+      "mnName": "Шихихутаг",
+      "role": "Түүхч",
+      "department": "heart",
+      "seat": 0,
+      "status": "active",
+      "duty": "«Монголын нууц товчоо»-ны асуултад зүйлийн дугаартай хариулж, хотын ажлын тоймыг бичнэ.",
+      "result": "Зүйлийн дугаартай хариу. Номд байхгүй бол тэгж хэлнэ",
+      "origin": {
+        "kind": "person",
+        "text": "Хөх дэвтэр хөтөлсөн их заргач. Бэлэг авалгүй, үнэнээ хэлж магтуулсан.",
+        "sections": ["135", "203", "252"]
+      },
+      "model": "sonnet",
+      "effort": "medium",
+      "skills": ["nuuts-tovchoo"],
+      "permissions": { "read": true, "write": true, "deploy": false, "writePaths": ["notes", "outputs/history-scribe"] },
+      "routingKeywords": ["нууц товчоо", "түүх", "чингис", "тэмүжин", "гэж хэн", "ажлын тойм"]
+    }
+  ]
+}

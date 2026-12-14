@@ -1,0 +1,37 @@
+{
+  "name": "dokay-city",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Докай хот — AI агентуудын монгол гэр хот. Өөрийн компьютер дээр ажилладаг нээлттэй команд төв.",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/server",
+    "apps/web"
+  ],
+  "scripts": {
+    "start": "node scripts/dev.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm run dev --workspace apps/server",
+    "dev:web": "npm run dev --workspace apps/web",
+    "roster": "node scripts/roster.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "build": "npm run build --workspace apps/web",
+    "typecheck": "tsc -p apps/server && tsc -p apps/web && tsc -p tests",
+    "test": "vitest run --config tests/vitest.config.ts",
+    "check": "npm run typecheck && npm run test",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.63.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^4.1.12"
+  }
+}

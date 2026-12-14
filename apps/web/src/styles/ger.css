@@ -1,0 +1,81 @@
+/* Гэрийн дотор тал, гэрийн самбар, агентын карт */
+.ger-view { display: flex; flex-direction: column; gap: 8px; }
+.ger-tabs { flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 4px; }
+.ger-tabs button {
+  flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 13px; white-space: nowrap;
+}
+.ger-tabs button:hover { border-color: var(--gold); color: var(--ink); }
+.ger-tabs button[aria-pressed='true'] { border-color: var(--gold); color: var(--gold-soft); font-weight: 600; }
+.ger-tabs i { width: 9px; height: 9px; border-radius: 3px; background: var(--dept); }
+.ger-tabs i.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--gold); }
+
+.ger-stage {
+  position: relative; flex: 0 1 auto; align-self: center; width: 100%; min-height: 0; max-height: 100%; aspect-ratio: 2688 / 1520;
+  border-radius: var(--radius); background: #0B0907; overflow: hidden;
+}
+.ger-front { display: block; width: 100%; height: 100%; }
+.gf-dim { fill: #04060A; opacity: .34; transition: opacity .6s ease; }
+.ger-front.lit .gf-dim { opacity: 0; }
+.gf-fire { animation: flicker 1.3s ease-in-out infinite; }
+.gf-glow { fill: rgba(240, 210, 122, .5); animation: flicker 1.6s ease-in-out infinite; }
+.gf-agent.planned .gf-body { opacity: .5; }
+.gf-agent.busy .gf-body { filter: drop-shadow(0 0 3px rgba(240, 210, 122, .9)); }
+.gf-desk.planned { opacity: .8; }
+.gf-name {
+  text-anchor: middle; font-family: var(--text); font-weight: 700; fill: #F3EEDF;
+  paint-order: stroke; stroke: rgba(0, 0, 0, .45); stroke-width: 3px;
+}
+.gf-desk.lead .gf-name { fill: var(--gold-soft); }
+.gf-desk.planned .gf-name { fill: #C3CCC5; }
+.gf-bubble rect, .gf-bubble path { fill: rgba(12, 18, 14, .93); stroke: var(--ok); stroke-width: 3; }
+.gf-bubble.wait rect, .gf-bubble.wait path { stroke: var(--gold); }
+.gf-bubble text { text-anchor: middle; font-family: var(--text); fill: var(--ink); }
+.gf-bubble .gf-step { fill: var(--gold-soft); }
+
+/* ── Гэрийн самбар ── */
+.ger-sub { color: color-mix(in srgb, var(--dept) 35%, var(--ink)); font-size: 13.5px; font-weight: 600; }
+.ger-duty { margin: 8px 0 10px; font-size: 15.5px; }
+
+/* ── Гэрүүдийн жагсаалт ── */
+.ger-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); align-content: start; gap: 12px;
+  padding: 2px; overflow-y: auto;
+}
+.ger-list button {
+  display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--dept);
+  border-radius: var(--radius); background: linear-gradient(160deg, var(--raised), var(--surface)); text-align: left;
+}
+.ger-list button:hover, .ger-list button[aria-pressed='true'] { border-color: var(--gold); }
+.ger-list b { font: 500 18px/1.3 var(--display); letter-spacing: .03em; }
+.ger-list small { color: color-mix(in srgb, var(--dept) 35%, var(--ink)); font-size: 13px; }
+.ger-list span { color: var(--muted); font-size: 13.5px; }
+
+/* ── Агентын карт ── */
+.agents { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 10px; }
+.agent {
+  display: flex; flex-direction: column; gap: 7px; min-width: 0; padding: 12px 14px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--surface); font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere;
+}
+.agent.busy { border-color: var(--gold); background: #141A0F; }
+.agent.planned { border-style: dashed; }
+.agent.planned .px-badge { opacity: .45; }
+.agent-top { display: flex; align-items: center; gap: 11px; }
+.agent-top > div { flex: 1; min-width: 0; }
+.agent-name { display: block; color: var(--gold); font-size: 15.5px; line-height: 1.3; }
+.agent-role { color: var(--muted); font-size: 13px; }
+.tier { align-self: flex-start; padding: 0 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11.5px; }
+.tier-opus { border-color: var(--gold); color: var(--gold-soft); }
+.agent-now { padding: 3px 9px; border-left: 2px solid var(--ok); color: #9FD8B8; }
+.agent-now.wait { border-color: var(--gold); color: var(--gold-soft); }
+.agent-fact span { color: var(--muted); }
+.agent-origin summary { color: var(--gold-soft); font-size: 13px; }
+.agent-origin p { margin-top: 4px; color: var(--muted); }
+.agent .btn { align-self: flex-start; min-height: 36px; margin-top: auto; }
+
+@media (max-width: 640px) {
+  .ger-tabs button, .agent .btn { min-height: 40px; }
+  /* Утсанд зураг өөрийн харьцаагаар, төлөвийн мөр дээр нь */
+  .ger-stage { aspect-ratio: auto; max-height: none; }
+  .ger-stage .ger-front { height: auto; }
+}

@@ -1,0 +1,146 @@
+/* Өнгө, үсэг, товч, талбар, нийтлэг жижиг хэсгүүд. Хотын өнгө төрхийг эндээс солино.
+   Гэр бүрийн өнгө энд биш, config/departments.json-д: хуудсанд `--dept` нэрээр ирнэ. */
+:root {
+  color-scheme: dark;
+  --bg: #0A0F0C;
+  --surface: #111813;
+  --raised: #17211B;
+  --sunken: #0C120E;
+  --line: #24312A;
+  --edge: rgba(255, 255, 255, .07);
+  --ink: #E8EFE9;
+  --muted: #8CA394;
+  --gold: #C9A227;
+  --gold-soft: #F0D27A;
+  --gold-wash: rgba(201, 162, 39, .07);
+  --ok: #4FA96A;
+  --err: #C4272F;
+  --err-text: #EC5B60;
+  --income: #2FA89E;
+  --expense: #D9873B;
+  --radius: 12px;
+  --display: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
+  --text: 'Onest', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background:
+    radial-gradient(900px 520px at 78% -8%, rgba(46, 154, 91, .16), transparent 62%),
+    radial-gradient(700px 480px at 8% 108%, rgba(139, 123, 216, .1), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--ink);
+  font: 15px/1.55 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+h1 { font: 600 26px/1.2 var(--display); letter-spacing: .03em; }
+h2 { font: 500 17px/1.35 var(--display); letter-spacing: .03em; overflow-wrap: anywhere; }
+h3 { font: 600 13px/1.4 var(--text); color: var(--muted); }
+ul, ol { list-style: none; }
+a { color: var(--gold-soft); text-underline-offset: 3px; }
+a:hover { color: var(--gold); }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
+summary { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+
+/* ── Товч, талбар ── */
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+.btn {
+  min-height: 40px; padding: 6px 16px; border: 1px solid transparent; border-radius: 10px;
+  background: var(--gold); color: #15200F; font-size: 14px; font-weight: 700;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.1); }
+.btn:disabled { opacity: .5; }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); font-weight: 600; }
+.btn-ghost:hover:not(:disabled) { border-color: var(--gold); }
+.link {
+  border: 0; background: none; color: var(--gold-soft); text-align: left;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.link:hover { color: var(--gold); }
+.x { flex: none; min-width: 40px; min-height: 40px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: 16px; }
+.x:hover { color: var(--gold); }
+input:not([type='checkbox']), .pick {
+  min-width: 0; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); text-overflow: ellipsis;
+}
+input::placeholder { color: var(--muted); opacity: 1; }
+.check { display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; }
+.check input { width: 18px; height: 18px; accent-color: var(--gold); }
+kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font: 11px var(--text); }
+
+/* Хоёр, гурван сонголттой товч */
+.view-switch {
+  display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--edge); border-radius: 10px;
+  background: var(--surface);
+}
+.view-switch button { min-height: 34px; padding: 0 16px; border: 0; border-radius: 7px; background: none; color: var(--muted); font-size: 13.5px; }
+.view-switch button:hover { color: var(--ink); }
+.view-switch button[aria-pressed='true'] {
+  background: linear-gradient(rgba(201, 162, 39, .2), rgba(201, 162, 39, .08)); box-shadow: inset 0 0 0 1px rgba(201, 162, 39, .25);
+  color: var(--gold); font-weight: 600;
+}
+
+/* Жишээ зарлиг: дарахад талбарт бичигдэнэ */
+.sample {
+  display: block; width: 100%; min-height: 40px; padding: 7px 12px; text-align: left;
+  border: 1px solid var(--line); border-left: 3px solid var(--dept, var(--gold)); border-radius: 8px;
+  background: var(--raised); font-size: 13px; line-height: 1.4; overflow-wrap: anywhere;
+}
+.sample + .sample { margin-top: 6px; }
+.sample:hover { border-color: var(--gold); }
+.sample b { display: block; color: color-mix(in srgb, var(--dept) 35%, var(--ink)); font-size: 12px; }
+
+/* ── Бичвэр ── */
+.note, .page-sub { color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
+.page-sub { margin-bottom: 18px; }
+.err { color: var(--err-text); overflow-wrap: anywhere; }
+.gold { color: var(--gold); }
+.pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.refs a { white-space: nowrap; }
+.refs > * + * { margin-left: 6px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+
+.state { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.state i { font-style: normal; }
+.state-DONE { color: var(--ok); }
+.state-FAILED, .state-REJECTED { color: var(--err-text); }
+.state-CANCELLED { color: var(--gold-soft); }
+.state-IN_PROGRESS, .state-APPROVAL { color: var(--gold); }
+.state-APPROVAL { font-weight: 700; }
+
+/* ── Жагсаалтууд ── */
+.facts > div {
+  display: flex; justify-content: space-between; gap: 14px; padding: 6px 0;
+  border-bottom: 1px solid var(--line); font-size: 13.5px;
+}
+.facts dt { flex: none; }
+.facts dd { min-width: 0; text-align: right; overflow-wrap: anywhere; }
+.does li { position: relative; padding: 4px 0 4px 22px; font-size: 14px; }
+.does li::before { content: '✓'; position: absolute; left: 2px; color: var(--ok); }
+.does.not li::before { content: '✕'; color: var(--err-text); }
+
+/* Дугаартай алхмууд */
+.steps { display: grid; gap: 10px; counter-reset: step; }
+.steps li { position: relative; min-height: 24px; padding-left: 34px; counter-increment: step; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center;
+  width: 24px; height: 24px; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold-soft); font-size: 12px;
+}
+.steps b, .laws b { display: block; font-size: 14px; }
+.steps span, .laws span { color: var(--muted); font-size: 13.5px; }
+.steps.wide { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 16px 22px; }
+.laws { padding-left: 1.3em; list-style: decimal; }
+.laws li { padding: 5px 0; }
+.laws li::marker { color: var(--gold); }
+
+@media (max-width: 640px) {
+  /* 16px-ээс жижиг бол iPhone талбар руу орохдоо хуудсыг томруулдаг */
+  input:not([type='checkbox']), .pick { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+}

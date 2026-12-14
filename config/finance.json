@@ -1,0 +1,7 @@
+{
+  "note": "«Санхүү» хуудас. Орлого, зарлагаа ажлын хавтасны finance/ledger.csv файлд бичнэ. Сарын тогтмол төлбөрөө (ам.доллар) subscriptions-д нэмнэ. Жишээ мөр: { \"name\": \"AI багц\", \"usdPerMonth\": 20, \"since\": \"2026-01\" }",
+  "currency": "₮",
+  "files": { "ledger": "ledger.csv", "budget": "budget.csv" },
+  "months": 12,
+  "subscriptions": []
+}

@@ -1,0 +1,139 @@
+/* Хотын зураг: газар, зам, гэр, шошго. `--dept` нь тухайн гэрийн өнгө. */
+.city-iso {
+  position: relative; overflow: hidden; border: 1px solid rgba(201, 162, 39, .12); border-radius: var(--radius);
+  background: radial-gradient(60% 55% at 50% 45%, #122019, #080C09);
+  box-shadow: inset 0 0 60px rgba(46, 154, 91, .1);
+}
+.city-iso > svg { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.city-iso > svg:focus-visible { outline-offset: -2px; }
+.city-iso.dragging > svg { cursor: grabbing; user-select: none; }
+.city-iso.zoomed > svg { touch-action: none; }   /* ойртуулсан үед хуруугаар бүх чиглэлд чирнэ */
+
+/* ── Төлөвийн мөр (гарчгийн хажууд, гэрийн дотор талд), ойртуулах товч ── */
+.city-status {
+  position: absolute; top: 10px; left: 12px; z-index: 2; display: flex; flex-wrap: wrap; gap: 4px 14px;
+  max-width: calc(100% - 150px); padding: 5px 12px; border: 1px solid var(--edge); border-radius: 9px;
+  background: rgba(17, 24, 19, .9); color: var(--muted); font-size: 12.5px; pointer-events: none;
+}
+.home-status { display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--muted); font-size: 13px; }
+:is(.city-status, .home-status) span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+:is(.city-status, .home-status) :is(.live, .wait) { color: var(--gold-soft); font-weight: 600; }
+.city-status b { color: var(--ink); }
+.home-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.home-status svg { width: 18px; height: 18px; overflow: visible; }
+.home-status .error { color: var(--err-text); font-weight: 600; }
+.home-status .smoke { display: none; }
+.zoom {
+  position: absolute; top: 10px; right: 12px; z-index: 2; display: inline-flex; gap: 2px; padding: 3px;
+  border: 1px solid var(--edge); border-radius: 9px; background: rgba(17, 24, 19, .9);
+}
+.zoom button { min-width: 34px; min-height: 30px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.zoom button:hover:not(:disabled) { background: var(--raised); color: var(--gold); }
+.zoom button:disabled { opacity: .4; }
+
+/* Гэр дээр хулгана очиход гарах карт */
+.ger-card {
+  position: absolute; z-index: 3; top: var(--y); left: clamp(8px, calc(var(--x) - 125px), calc(100% - 258px)); width: 250px;
+  padding: 9px 12px; border: 1px solid var(--line); border-left: 3px solid var(--dept); border-radius: 10px;
+  background: rgba(17, 24, 19, .96); box-shadow: 0 12px 30px rgba(0, 0, 0, .5); font-size: 13px; line-height: 1.45; pointer-events: none;
+}
+.ger-card.above { transform: translateY(-100%); }
+.ger-card b { color: color-mix(in srgb, var(--dept) 35%, var(--ink)); }
+.ger-card small { color: var(--muted); }
+
+/* ── Газар, зам ── */
+.plaza { fill: #0C130E; stroke: var(--raised); stroke-width: 1.5; }
+.plazaring { fill: none; stroke: #16201A; }
+.grid-line { fill: none; stroke: #2FD3C4; stroke-width: .8; opacity: .3; }
+.grid-node { fill: #7FF5EA; opacity: .7; }
+.ring { fill: none; stroke: #141D18; stroke-width: 1.5; stroke-dasharray: 3 9; }
+.road { fill: none; stroke: #1A241E; stroke-width: 2; }
+.road-live {
+  stroke: var(--dept); stroke-width: 3.5; stroke-dasharray: 9 7; filter: drop-shadow(0 0 6px var(--dept));
+  animation: flow 1.3s linear infinite;
+}
+.energy, .energy-ring { fill: none; stroke-linecap: round; }
+.energy { stroke: var(--dept); stroke-width: 2.4; stroke-dasharray: 4 20; opacity: .85; animation: energy 3.2s linear infinite; }
+.energy-live { stroke-width: 3.2; stroke-dasharray: 8 16; opacity: 1; animation-duration: 1s; }
+.energy-ring { stroke: #2FD3C4; stroke-width: 1.8; stroke-dasharray: 2 22; opacity: .6; animation: energy 9s linear infinite; }
+.relay-road {
+  fill: none; stroke: var(--gold); stroke-width: 2.4; stroke-dasharray: 2 7; stroke-linecap: round;
+  animation: flow 2s linear infinite;
+}
+/* Зөрүү нь зураасны үетэй хуваагддаг тул давталт нь мэдэгдэхгүй */
+@keyframes flow { to { stroke-dashoffset: -144; } }
+@keyframes energy { to { stroke-dashoffset: -48; } }
+
+/* ── Гэр ── */
+.tile { fill: color-mix(in srgb, var(--tile) 14%, #0D140F); stroke: #22302A; }
+.tile-lit { fill: color-mix(in srgb, var(--tile) 30%, #0D140F); stroke: var(--tile); stroke-width: 1.5; }
+.shade { fill: rgba(4, 7, 5, .6); }
+.uni { stroke: rgba(10, 15, 12, .35); stroke-width: 1.4; }
+.doorway { fill: #140E06; }
+.doorglow { fill: url(#warmglow); animation: flicker 3.1s ease-in-out infinite; }
+.doorlight, .toonolight { fill: var(--gold-soft); animation: flicker 2.3s ease-in-out infinite; }
+.ger.lit { filter: drop-shadow(0 0 16px rgba(240, 210, 122, .35)); }
+.sulde { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .6)); }
+.smoke circle { fill: rgba(232, 238, 232, .3); animation: rise 5s ease-out infinite; }
+.smoke circle:nth-child(2) { animation-delay: 1.25s; }
+.smoke circle:nth-child(3) { animation-delay: 2.5s; }
+.smoke circle:nth-child(4) { animation-delay: 3.75s; }
+@keyframes flicker { 0%, 100% { opacity: .85; } 40% { opacity: .55; } 70% { opacity: 1; } }
+@keyframes rise {
+  0% { transform: scale(.35); opacity: .5; }
+  60% { opacity: .22; }
+  100% { transform: translate(-16px, -70px) scale(1.9); opacity: 0; }
+}
+
+.district-iso { cursor: pointer; outline: none; }
+.district-iso:hover .tile { stroke: var(--gold-soft); stroke-width: 2; }
+.district-iso.live .tile { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--dept) 70%, transparent)); }
+.district-iso.heart .tile { filter: drop-shadow(0 0 22px rgba(201, 162, 39, .5)); }
+.district-iso.on .tile { stroke: var(--gold); stroke-width: 3; }
+.district-iso:focus-visible .tile { stroke: var(--gold-soft); stroke-width: 3; stroke-dasharray: 8 5; }
+.district-iso.summoned .tile { animation: summon 2.2s ease-in-out infinite; }
+@keyframes summon { 50% { filter: drop-shadow(0 0 16px rgba(240, 210, 122, .9)); } }
+
+.state-marker path, .state-marker rect { fill: #151A16; stroke-width: 2; }
+.state-marker text { font: 700 20px sans-serif; stroke: none; }
+.state-marker-waiting { fill: var(--gold-soft); stroke: var(--gold-soft); }
+.state-marker-broken { fill: #FF9696; stroke: #FF9696; }
+
+/* ── Захын газрууд ── */
+.outskirts { opacity: .7; }
+.signboard { fill: rgba(16, 13, 9, .88); stroke: rgba(240, 231, 214, .35); }
+
+/* ── Шошго: хэмжээ нь дэлгэцийн пикселээр, хотыг ойртуулахад өөрчлөгдөхгүй ── */
+.labels { pointer-events: none; }
+.label text {
+  text-anchor: middle; font-family: var(--text); fill: var(--ink);
+  paint-order: stroke; stroke: rgba(8, 12, 9, .88); stroke-width: 3.5px; stroke-linejoin: round;
+}
+.label .label-name { font-size: 13px; font-weight: 600; }
+.label .label-note { font-size: 11px; fill: var(--muted); }
+.label rect { fill: rgba(12, 18, 14, .94); stroke: var(--ok); }
+.label.live .label-note { fill: #9FD8B8; stroke: none; }
+.label.wait rect { stroke: var(--gold); }
+.label.wait .label-note { fill: var(--gold-soft); stroke: none; }
+.label.error rect { stroke: var(--err-text); }
+.label.error .label-note { fill: #FF9696; stroke: none; }
+.label-heart .label-name { fill: var(--gold-soft); }
+.label-commander .label-name { fill: var(--gold); font: 600 13px var(--display); letter-spacing: .12em; }
+.label-place .label-name { fill: var(--muted); font-size: 11px; font-weight: 400; }
+
+@media (max-width: 1240px) {
+  .page-home > .city-iso { height: 60vh; min-height: 420px; }
+}
+@media (max-width: 640px) {
+  .page-home > .city-iso { height: auto; min-height: 0; }
+  .city-iso > svg { height: auto; aspect-ratio: 10 / 11; }
+  .zoom { top: 6px; right: 6px; }
+  .zoom button { min-width: 40px; min-height: 40px; }
+  .ger-card { display: none; }
+}
+@media (max-width: 380px) {
+  .label .label-name { font-size: 12px; }
+}
+@media (max-width: 340px) {
+  .label .label-name { font-size: 11px; }
+}

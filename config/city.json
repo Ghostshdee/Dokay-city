@@ -1,0 +1,49 @@
+{
+  "name": "Докай хот",
+  "tagline": "Монгол өв → орчин үеийн оюун",
+  "owner": { "title": "Хаан", "portrait": null },
+  "commander": { "name": "Зарлигч", "title": "Хотын захирагч" },
+  "younger": { "name": "Отчигин", "title": "Хоёр дахь хөдөлгүүр (Codex)" },
+  "laws": [
+    {
+      "text": "Олсноо үнэнээр хэлнэ. Шалгаагүй зүйлээ шалгасан гэж хэлэхгүй.",
+      "origin": "Зэв харвасан сумаа нуугаагүй тул нөхөрт авагджээ.",
+      "sections": ["147"]
+    },
+    {
+      "text": "Зөвшөөрсөн хүрээнээс гарахгүй.",
+      "origin": "Тогтоосон журмыг зөрчиж олзонд шунасан ноёдын олзыг хураажээ.",
+      "sections": ["153"]
+    },
+    {
+      "text": "Нууц зүйлийг уншихгүй, гадагш гаргахгүй.",
+      "origin": "Зөвлөлийн үг алдагдсанаас болж олон цэрэг хохирчээ.",
+      "sections": ["154"]
+    },
+    {
+      "text": "Манаагаар ороогүй өөрчлөлт хэрэгжихгүй.",
+      "origin": "Шөнө ордны ойр явсан хүнийг хэвтүүл хэн ч гэлгүй баривчилдаг байв.",
+      "sections": ["229", "278"]
+    },
+    {
+      "text": "Хийсэн ажлын бүртгэлийг засахгүй.",
+      "origin": "Хөх дэвтэрт бичсэнийг үр удам хүртэл өөрчлөхгүй гэсэн зарлиг гарчээ.",
+      "sections": ["203"]
+    }
+  ],
+  "workspace": "starter",
+  "folders": { "projects": "projects", "finance": "finance", "outputs": "outputs" },
+  "notes": { "folder": "notes", "current": "Одоогийн төлөв.md", "todo": "Хийх зүйлс.md", "reports": "Агентын тайлан" },
+  "forbidden": ["private"],
+  "mirrors": [],
+  "engine": "demo",
+  "engines": { "claude": { "command": "claude" }, "codex": { "command": "codex", "model": null, "effort": "medium" } },
+  "policy": { "write": true, "autoApply": false, "web": false, "maxParallel": 4 },
+  "auditor": "change-auditor",
+  "commands": {
+    "test": { "enabled": false, "run": ["node", "--test"], "cwd": "projects/sample-site", "note": "Жишээ сайтын тестийг ажиллуулна" }
+  },
+  "skills": { "folders": ["skills"], "claudeHome": false },
+  "tovchoo": "skills/nuuts-tovchoo",
+  "integrations": { "claudeChat": false, "codexActivity": false, "usageProbe": false, "battery": false }
+}

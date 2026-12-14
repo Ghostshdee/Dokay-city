@@ -1,0 +1,52 @@
+/* Санхүү. Орлого, зарлагын өнгө өнгө ялгадаггүй хүнд ч ялгарахаар сонгогдсон (base.css). */
+.totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 14px; margin-bottom: 14px; }
+.totals .board { margin: 0; }
+.totals dt { color: var(--muted); font-size: 13.5px; }
+.totals dd { font-size: 25px; font-weight: 600; line-height: 1.35; }
+
+.income { background: var(--income); }
+.expense { background: var(--expense); }
+.legend { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.legend i, .tip i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+.legend i + i, .legend .expense { margin-left: 12px; }
+
+/* ── Сарын багана ── */
+.chart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; height: 230px; margin: 16px 0 12px; }
+.chart-axis { display: flex; flex-direction: column; justify-content: space-between; margin: -8px 0 14px; color: var(--muted); font-size: 12px; text-align: right; white-space: nowrap; }
+.chart-plot { position: relative; display: flex; }
+.chart-plot::before {
+  content: ''; position: absolute; inset: 0 0 22px; border: solid var(--line); border-width: 1px 0;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+}
+.chart-plot li { position: relative; flex: 1 1 0; display: flex; flex-direction: column; min-width: 0; }
+.chart-plot li:hover, .chart-plot li:focus { background: rgba(255, 255, 255, .04); }
+.bars { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 2px; min-height: 0; }
+.bars i { width: min(24px, 36%); border-radius: 4px 4px 0 0; }
+.chart-plot li > small { height: 22px; color: var(--muted); font-size: 12px; line-height: 24px; text-align: center; }
+.tip {
+  position: absolute; top: 0; left: calc(100% + 4px); z-index: 3; visibility: hidden; display: grid; gap: 2px; width: max-content; padding: 8px 12px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--raised); box-shadow: 0 10px 24px rgba(0, 0, 0, .5); color: var(--muted); font-size: 12.5px; pointer-events: none;
+}
+.tip span { display: flex; align-items: center; gap: 6px; }
+.tip b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.chart-plot li:hover .tip, .chart-plot li:focus .tip { visibility: visible; }
+.chart-plot li:nth-child(n + 7) .tip { left: auto; right: calc(100% + 4px); }
+/* Утсанд багана нарийн тул тоо нь графикийн голд гарна */
+@media (max-width: 640px) {
+  .chart-plot li { position: static; }
+  .chart-plot li .tip, .chart-plot li:nth-child(n + 7) .tip { right: auto; left: 50%; transform: translateX(-50%); }
+}
+.finance summary { color: var(--gold-soft); font-size: 14px; }
+.finance .scroll { margin-top: 8px; }
+.finance td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ── Ангилал, гүйлгээ ── */
+.categories li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 10px 0; border-top: 1px solid var(--line); }
+.categories small { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+.meter { position: relative; grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--sunken); }
+.meter i { display: block; height: 100%; border-radius: 4px; background: var(--expense); }
+.meter u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+.over small { color: var(--err-text); font-weight: 600; }
+.amounts li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.amounts small { color: var(--muted); font-size: 13px; }
+.amounts b { white-space: nowrap; font-variant-numeric: tabular-nums; }

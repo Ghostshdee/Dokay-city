@@ -1,0 +1,66 @@
+/* Пиксел дүрийн хөдөлгөөн. Төлөв нь `px-<ТӨЛӨВ>` ангиар ирнэ (agents/agent-state.ts). */
+.px { shape-rendering: crispEdges; }
+.px-badge { display: block; flex: none; }
+.rider, .folk { pointer-events: none; }
+
+.px-IDLE, .px-WAITING { animation: breathe 3.6s ease-in-out infinite; }
+.px-WORKING .px-arm { animation: hammer .5s steps(2) infinite; }
+.px-ANALYZING .px-eyes { animation: scan 1s steps(2) infinite; }
+.px-WAITING .px-eyes { animation: blink 2.4s steps(1) infinite; }
+.px-ERROR .px-eyes rect { fill: var(--err); }
+.px-SUCCESS .px-eyes rect { fill: var(--ok); }
+.px-mark { animation: pop .9s ease-in-out infinite; }
+.px-think rect { animation: dots 1.2s steps(1) infinite; }
+.px-think rect:nth-child(2) { animation-delay: .4s; }
+.px-think rect:nth-child(3) { animation-delay: .8s; }
+@keyframes breathe { 50% { transform: translateY(-1.2px); } }
+@keyframes hammer { to { transform: translateY(-2px); } }
+@keyframes scan { to { transform: translateX(1px); } }
+@keyframes blink { 0%, 88% { opacity: 1; } 89%, 100% { opacity: .1; } }
+@keyframes pop { 50% { transform: translateY(-1.5px); } }
+@keyframes dots { 0%, 40% { opacity: 1; } 41%, 100% { opacity: .15; } }
+
+/* ── Зарлигч. Ажилгүй үедээ алхаж, ажил өгөхдөө сүлдээр заана. ── */
+.commander { filter: drop-shadow(0 0 8px rgba(201, 162, 39, .55)); }
+.commander.busy { animation: flicker 2s ease-in-out infinite; }
+.cmd-shadow { fill: rgba(0, 0, 0, .55); }
+.cmd-cape, .cmd-tassels, .cmd-sulde, .cmd-head { transform-box: fill-box; transform-origin: 50% 0; }
+.cmd-cape { animation: cape 4.6s ease-in-out infinite; }
+.cmd-tassels { animation: tassels 3.2s ease-in-out infinite; }
+.cmd-aura { animation: aura 5s ease-in-out infinite; }
+.cmd-eye { animation: cmd-blink 5s steps(1) infinite; }
+.cmd-sulde { transform-origin: 50% 90%; }
+.cmd-head { transform-origin: 50% 100%; }
+.cmd-working .cmd-sulde { animation: wave 1.3s ease-in-out infinite; }
+.cmd-dispatching .cmd-sulde { animation: point 1.8s ease-in-out infinite; }
+.cmd-thinking .cmd-head { animation: nod 2.4s ease-in-out infinite; }
+.cmd-pace { animation: pace 22s ease-in-out infinite; }
+.cmd-pace .commander { animation: step .55s steps(2) infinite; }
+@keyframes cape { 50% { transform: skewX(-5deg) scaleX(1.04); } }
+@keyframes tassels { 50% { transform: skewX(9deg) rotate(-3deg); } }
+@keyframes aura { 50% { opacity: .13; } }
+@keyframes cmd-blink { 95%, 98% { opacity: 0; } }
+@keyframes wave { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(9deg); } }
+@keyframes point { 35%, 70% { transform: rotate(-32deg); } }
+@keyframes nod { 50% { transform: translateY(.5px) rotate(-3deg); } }
+@keyframes step { 50% { transform: translateY(-.5px); } }
+@keyframes pace {
+  0%, 12%, 96%, 100% { transform: translateX(0); }
+  30%, 42% { transform: translateX(-46px); }
+  66%, 78% { transform: translateX(46px); }
+}
+
+/* ── Хоёр дахь хөдөлгүүрийн дүр: дөшний хажууд, ажиллахдаа алхаа цохино ── */
+.yg-body { transform-origin: 7px 18px; }
+.yg-hammer { transform-origin: 12px 9px; }
+.yg-sparks { opacity: 0; transform-origin: 17px 13px; }
+.yg-idle .yg-body { animation: yg-breathe 4s ease-in-out infinite; }
+.yg-working .yg-hammer { animation: strike 1.2s ease-in-out infinite; }
+.yg-working .yg-sparks { animation: spark 1.2s linear infinite; }
+@keyframes yg-breathe { 50% { transform: translateY(-.25px) rotate(-1deg); } }
+@keyframes strike { 35% { transform: rotate(-45deg); } 52%, 64% { transform: rotate(55deg); } }
+@keyframes spark {
+  0%, 51%, 80%, 100% { opacity: 0; transform: none; }
+  54% { opacity: 1; transform: none; }
+  79% { opacity: 0; transform: translate(2px, -3px); }
+}
