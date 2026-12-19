@@ -18,8 +18,7 @@ function skillFile(dir: string, name: string, description = 'тайлбар') {
   );
 }
 
-function fakeHome(): string {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-'));
+function fakeHome(home = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-'))): string {
   skillFile(path.join(home, 'skills'), 'veb-suuri-shalgalt', 'Вэб хуудасны суурь шалгалт');
   skillFile(path.join(home, 'skills'), 'systematic-debugging');
 
@@ -74,6 +73,21 @@ describe('skill олох', () => {
 
   it('skill байхгүй байшинд ч унахгүй', () => {
     expect(discoverSkills(path.join(os.tmpdir(), 'байхгүй-байшин'))).toEqual([]);
+  });
+
+  it('дээд хавтас нь холбоосоор дамжсан ч олно (macOS-ийн /var, Windows-ийн богино нэр)', () => {
+    const real = fs.mkdtempSync(path.join(os.tmpdir(), 'skill-real-'));
+    fakeHome(path.join(real, '.claude'));
+    const link = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'skill-link-')), 'дээд');
+    fs.symlinkSync(real, link, 'junction');
+    expect(discoverSkills(path.join(link, '.claude')).map((s) => s.name)).toContain('veb-suuri-shalgalt');
+  });
+
+  it('skills хавтас өөрөө холбоос бол уншихгүй', () => {
+    const elsewhere = fakeHome();
+    const home = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-'));
+    fs.symlinkSync(path.join(elsewhere, 'skills'), path.join(home, 'skills'), 'junction');
+    expect(discoverSkills(home)).toEqual([]);
   });
 });
 

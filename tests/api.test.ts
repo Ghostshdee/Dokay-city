@@ -102,7 +102,7 @@ it('тохиргооны хуудас: юу хаана байгааг хэлнэ
   const dir = start();
   const settings = (await get('settings')).json();
   expect(settings).toEqual({
-    workspace:{path:fs.realpathSync.native(dir),starter:true},
+    workspace:{path:dir,starter:true},
     folders:['projects','notes','finance','outputs'].map(path => ({label:expect.any(String),path,exists:true})),
     forbidden:['private'],
     commands:[{id:'test',note:expect.any(String),enabled:false}],
@@ -277,7 +277,7 @@ it.each([false,true])('Claude: төлөвлөхдөө байран дээр нь
     "import fs from 'node:fs';",
     "let input = ''; for await (const part of process.stdin) input += part;",
     "const apply = input.startsWith('Дараах төлөвлөгөөг');",
-    "if (apply ? fs.existsSync('sample-site/closed.md') || !fs.existsSync('sample-site/open.md') : process.cwd() !== " + JSON.stringify(fs.realpathSync.native(workspace)) + ") process.exit(2);",
+    "if (apply ? fs.existsSync('sample-site/closed.md') || !fs.existsSync('sample-site/open.md') : fs.realpathSync.native(process.cwd()) !== " + JSON.stringify(fs.realpathSync.native(workspace)) + ") process.exit(2);",
     "if (apply) fs.writeFileSync('sample-site/check.md','батлагдсан');",
     extra ? "if (apply) fs.writeFileSync('sample-site/extra.md','илүү');" : '',
     "const result = apply ? 'бэлэн' : " + JSON.stringify('```json\n' + JSON.stringify(plan) + '\n```') + ";",

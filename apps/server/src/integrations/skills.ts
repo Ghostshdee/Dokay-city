@@ -55,8 +55,10 @@ function fromDir(root: string, source: Skill['source'], plugin: string | null, s
 }
 
 export function discoverSkills(home: string): Skill[] {
-  const root = path.join(home,'skills');
   try {
+    // Дээд хавтас холбоос эсвэл богино нэрээр бичигдсэн байж болно (macOS-ийн /var, Windows-ийн RUNNER~1):
+    // түүнийг жинхэнэ замд нь буулгана. Харин байшин, skills хавтас өөрөө холбоос бол уншихгүй.
+    const root = path.join(fs.realpathSync.native(path.dirname(home)),path.basename(home),'skills');
     if (path.relative(root,fs.realpathSync.native(root))) return [];
     return fromDir(root,'personal',null,file => {
       const st = fs.lstatSync(file,{throwIfNoEntry:false});
