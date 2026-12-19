@@ -15,7 +15,7 @@
 [Node.js 24](https://nodejs.org) буюу түүнээс шинэ хувилбар хэрэгтэй.
 
 ```bash
-git clone <энэ төслийн хаяг> dokay-city
+git clone https://github.com/Ghostshdee/Dokay-city.git dokay-city
 cd dokay-city
 npm install
 npm start

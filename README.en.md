@@ -14,7 +14,7 @@ It runs on your own computer and is open source. The interface is in Mongolian.
 Requires [Node.js 24](https://nodejs.org) or newer.
 
 ```bash
-git clone <this repository> dokay-city
+git clone https://github.com/Ghostshdee/Dokay-city.git dokay-city
 cd dokay-city
 npm install
 npm start
