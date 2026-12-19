@@ -30,7 +30,8 @@ export default defineConfig({
   timeout: 60_000,
   expect: { timeout: 15_000 },
   forbidOnly: !!process.env.CI,
-  reporter: 'list',
+  /* GitHub дээр унасан тест лог нээлгүйгээр тэмдэглэгээ болж харагдана */
+  reporter: process.env.CI ? [['list'], ['github']] : 'list',
   use: {
     baseURL: `http://127.0.0.1:${WEB}`,
     channel: process.env.PW_CHANNEL,
@@ -48,5 +49,9 @@ export default defineConfig({
     },
     reuseExistingServer: false,
     timeout: 90_000,
+    /* Linux, macOS дээр сервер, вэб тусдаа процессын бүлэгт ажилладаг. Playwright-ийн SIGKILL тэднийг
+       алдаггүй тул тест дууссаны дараа ч гаралт нь нээлттэй үлдэж, Playwright мөнхөд хүлээдэг.
+       SIGTERM илгээвэл dev.mjs өөрөө бүгдийг хаана. Windows дээр Playwright модыг бүхэлд нь хаадаг. */
+    gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
   },
 });
